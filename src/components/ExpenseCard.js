@@ -1,6 +1,8 @@
-import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
+import React from "react";
+import { View, Text, StyleSheet } from "react-native";
 import { formatDateFromNow } from "../utils/utils";
-const ExpenseCard = ({ data }) => {
+
+const ExpenseCard = React.memo(({ data }) => {
   const { amount, category, description, expenseCreatedTime } = data || {};
   return (
     <View style={styles.cardStyle}>
@@ -12,7 +14,9 @@ const ExpenseCard = ({ data }) => {
       </Text>
     </View>
   );
-};
+});
+
+ExpenseCard.displayName = 'ExpenseCard';
 
 export default ExpenseCard;
 

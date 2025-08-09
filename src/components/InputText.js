@@ -1,14 +1,17 @@
 import React from "react";
-import { View, Text, StyleSheet, TextInput } from "react-native";
+import { StyleSheet, TextInput, Text } from "react-native";
 
 const InputText = React.memo(({ title, onChangeText, value }) => {
   return (
-    <TextInput
-      placeholder={title}
-      value={value}
-      onChangeText={onChangeText}
-      style={styles.textInputStyle}
-    />
+    <>
+      <Text>{title}</Text>
+      <TextInput
+        placeholder={title}
+        value={value}
+        onChangeText={onChangeText}
+        style={styles.textInputStyle}
+      />
+    </>
   );
 });
 
@@ -23,5 +26,6 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: "black",
     marginBottom: 10,
+    marginTop: 5
   },
 });

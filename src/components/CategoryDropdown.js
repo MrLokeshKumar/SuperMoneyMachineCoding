@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useCallback } from "react";
 import {
   View,
   Text,
@@ -9,27 +9,27 @@ import {
 } from "react-native";
 
 const CATEGORIES = [
-  { label: "FOOD", value: "FOOD" },
-  { label: "ENTERTAINMENT", value: "ENTERTAINMENT" },
-  { label: "UTILITIES", value: "UTILITIES" },
+  { label: "Food", value: "FOOD" },
+  { label: "Entertainment", value: "ENTERTAINMENT" },
+  { label: "Utilities", value: "UTILITIES" },
 ];
 
-const CategoryDropdown = ({ value, onValueChange, placeholder = "Select Category" }) => {
+const CategoryDropdown = React.memo(({ value, onValueChange, placeholder = "Select Category" }) => {
   const [isVisible, setIsVisible] = useState(false);
 
-  const handleSelect = (selectedValue) => {
+  const handleSelect = useCallback((selectedValue) => {
     onValueChange(selectedValue);
     setIsVisible(false);
-  };
+  }, [onValueChange]);
 
-  const renderItem = ({ item }) => (
+  const renderItem = useCallback(({ item }) => (
     <TouchableOpacity
       style={styles.optionItem}
       onPress={() => handleSelect(item.value)}
     >
       <Text style={styles.optionText}>{item.label}</Text>
     </TouchableOpacity>
-  );
+  ), [handleSelect]);
 
   const getDisplayText = () => {
     if (value) {
@@ -41,6 +41,7 @@ const CategoryDropdown = ({ value, onValueChange, placeholder = "Select Category
 
   return (
     <View style={styles.container}>
+      <Text>{placeholder}</Text>
       <TouchableOpacity
         style={styles.dropdownButton}
         onPress={() => setIsVisible(true)}
@@ -74,7 +75,9 @@ const CategoryDropdown = ({ value, onValueChange, placeholder = "Select Category
       </Modal>
     </View>
   );
-};
+});
+
+CategoryDropdown.displayName = 'CategoryDropdown';
 
 export default CategoryDropdown;
 
@@ -91,6 +94,7 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     paddingHorizontal: 10,
     backgroundColor: "white",
+    marginTop: 5,
   },
   dropdownText: {
     flex: 1,

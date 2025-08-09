@@ -1,4 +1,4 @@
-import { View, StyleSheet, SafeAreaView } from "react-native";
+import { StyleSheet, SafeAreaView } from "react-native";
 import ExpensesListScreen from "./screens/ExpensesListScreen";
 import SummaryScreen from "./screens/SummaryScreen";
 import Header from "./screens/Header";
@@ -15,7 +15,7 @@ const ExpenseTrackerApp = () => {
     amount,
     description,
     expensesList,
-    getExpenseSummary,
+    expenseSummaryData,
   } = expenseData || {};
 
   return (
@@ -30,7 +30,7 @@ const ExpenseTrackerApp = () => {
         description={description}
       />
       <ExpensesListScreen expensesList={expensesList} />
-      <SummaryScreen getExpenseSummary={getExpenseSummary} />
+      <SummaryScreen expenseSummaryData={expenseSummaryData} />
     </SafeAreaView>
   );
 };

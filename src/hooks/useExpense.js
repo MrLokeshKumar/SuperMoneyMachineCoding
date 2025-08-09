@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useCallback, useMemo } from "react";
 
 export const useExpense = () => {
   const [description, setDescription] = useState("");
@@ -6,15 +6,17 @@ export const useExpense = () => {
   const [category, setCategory] = useState("");
   const [expensesList, setExpensesList] = useState([]);
 
-  const getExpenseByCategory = (category) => {
+  // Memoize the expensive calculation function
+  const getExpenseByCategory = useCallback((category) => {
     return expensesList
       .filter((item) => category === item?.category)
       .reduce((acc, item) => {
         return acc + parseInt(item?.amount);
       }, 0);
-  };
+  }, [expensesList]);
 
-  const getExpenseSummary = () => {
+  // Memoize the summary data to prevent recalculation on every render
+  const expenseSummaryData = useMemo(() => {
     const food = getExpenseByCategory("FOOD");
     const entertainment = getExpenseByCategory("ENTERTAINMENT");
     const utilities = getExpenseByCategory("UTILITIES");
@@ -26,21 +28,22 @@ export const useExpense = () => {
       entertainment,
       utilities,
     };
-  };
+  }, [getExpenseByCategory]);
 
-  const handleChangeDescription = (text) => {
+  // Memoize event handlers to prevent child component re-renders
+  const handleChangeDescription = useCallback((text) => {
     setDescription(text);
-  };
+  }, []);
 
-  const handleAddAmount = (text) => {
+  const handleAddAmount = useCallback((text) => {
     setAmount(text);
-  };
+  }, []);
 
-  const handleChangeCategory = (text) => {
+  const handleChangeCategory = useCallback((text) => {
     setCategory(text);
-  };
+  }, []);
 
-  const handleAddExpense = () => {
+  const handleAddExpense = useCallback(() => {
     // Basic validation - ensure all fields are filled
     if (!description.trim() || !amount.trim() || !category) {
       alert("Please fill in all fields");
@@ -58,7 +61,7 @@ export const useExpense = () => {
     setAmount("");
     setCategory("");
     setDescription("");
-  };
+  }, [description, amount, category]);
 
   return {
     expensesList,
@@ -69,6 +72,6 @@ export const useExpense = () => {
     onChangeDescription: handleChangeDescription,
     onChangeAmount: handleAddAmount,
     onChangeCategory: handleChangeCategory,
-    getExpenseSummary,
+    expenseSummaryData, // Return memoized data instead of function
   };
 };

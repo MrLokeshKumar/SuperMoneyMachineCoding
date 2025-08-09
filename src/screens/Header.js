@@ -1,9 +1,10 @@
+import React from "react";
 import { View, StyleSheet } from "react-native";
 import InputText from "../components/InputText";
 import Button from "../components/Button";
 import CategoryDropdown from "../components/CategoryDropdown";
 
-const Header = ({
+const Header = React.memo(({
   onChangeAmount,
   onChangeCategory,
   onChangeDescription,
@@ -33,12 +34,14 @@ const Header = ({
       <Button text={"Add Expense"} onPress={onAddExpense} />
     </View>
   );
-};
+});
+
+Header.displayName = 'Header';
 
 export default Header;
 
 const styles = StyleSheet.create({
   container: {
-    flex: 3,
+    // flex: 3,
   },
 });

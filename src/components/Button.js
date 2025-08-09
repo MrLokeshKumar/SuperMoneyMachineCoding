@@ -1,12 +1,15 @@
-import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
+import React from "react";
+import { Text, StyleSheet, TouchableOpacity } from "react-native";
 
-const Button = ({ text, onPress }) => {
+const Button = React.memo(({ text, onPress }) => {
   return (
     <TouchableOpacity style={styles.buttonStyle} onPress={onPress}>
       <Text>{text}</Text>
     </TouchableOpacity>
   );
-};
+});
+
+Button.displayName = 'Button';
 
 export default Button;
 
